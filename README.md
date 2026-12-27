@@ -7,7 +7,9 @@ then `yarn deploy` (with `~/aws-cli` on PATH): S3 bucket `mattgrosso-com` behind
 CloudFront `E3ETNBYOFAD0IZ`, like every other app (moved off GitHub Pages
 2026-10-17). A CloudFront Function (`mattgrosso-com-viewer`) sends www to the
 bare domain and serves a folder's `index.html`, redirecting `/folder` to
-`/folder/` so relative links inside it still resolve.
+`/folder/` so relative links inside it still resolve. It also sends `/orchid` to
+`/orchids/`. Its source is `scripts/cloudfront-viewer.js` (publish with
+`aws cloudfront update-function` then `publish-function`; `yarn deploy` does not).
 Styles are mobile first: the base rules are the phone layout, and the media
 queries at the bottom of `styles.css` only add columns as screens grow.
 
